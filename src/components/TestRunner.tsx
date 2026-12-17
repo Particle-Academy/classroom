@@ -207,10 +207,10 @@ function TestResult({ attempt }: { attempt: TestAttempt }) {
                 className={cn(
                     'px-6 py-5',
                     pending
-                            ? 'bg-blue-50 dark:bg-blue-950/40'
+                            ? 'bg-[color:var(--fancy-p-info-50,var(--color-blue-50))] dark:bg-[color:var(--fancy-p-info-950,var(--color-blue-950))]/40'
                             : passed
-                              ? 'bg-emerald-50 dark:bg-emerald-950/40'
-                              : 'bg-red-50 dark:bg-red-950/40',
+                              ? 'bg-[color:var(--fancy-p-success-50,var(--color-emerald-50))] dark:bg-[color:var(--fancy-p-success-950,var(--color-emerald-950))]/40'
+                              : 'bg-[color:var(--fancy-p-danger-50,var(--color-red-50))] dark:bg-[color:var(--fancy-p-danger-950,var(--color-red-950))]/40',
                 )}
             >
                 <div className="flex items-center gap-3">
@@ -218,10 +218,10 @@ function TestResult({ attempt }: { attempt: TestAttempt }) {
                         className={cn(
                             'flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold',
                             pending
-                                ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200'
+                                ? 'bg-[color:var(--fancy-p-info-100,var(--color-blue-100))] text-[color:var(--fancy-p-info-700,var(--color-blue-700))] dark:bg-[color:var(--fancy-p-info-900,var(--color-blue-900))] dark:text-[color:var(--fancy-p-info-200,var(--color-blue-200))]'
                                 : passed
-                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200'
-                                : 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-200',
+                                ? 'bg-[color:var(--fancy-p-success-100,var(--color-emerald-100))] text-[color:var(--fancy-p-success-700,var(--color-emerald-700))] dark:bg-[color:var(--fancy-p-success-900,var(--color-emerald-900))] dark:text-[color:var(--fancy-p-success-200,var(--color-emerald-200))]'
+                                : 'bg-[color:var(--fancy-p-danger-100,var(--color-red-100))] text-[color:var(--fancy-p-danger-700,var(--color-red-700))] dark:bg-[color:var(--fancy-p-danger-900,var(--color-red-900))] dark:text-[color:var(--fancy-p-danger-200,var(--color-red-200))]',
                         )}
                     >
                         {pending ? '…' : passed ? '✓' : '✕'}

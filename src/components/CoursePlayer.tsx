@@ -306,7 +306,7 @@ function LessonNumber({
       className={cn(
         "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
         done
-          ? "bg-emerald-100 text-emerald-700"
+          ? "bg-[color:var(--fancy-p-success-100,var(--color-emerald-100))] text-[color:var(--fancy-p-success-700,var(--color-emerald-700))]"
           : active
             ? "bg-brand text-white"
             : "bg-secondary-100 text-secondary-700",

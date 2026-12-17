@@ -18,7 +18,7 @@ export function CertificateView({
         <Card
             variant="outlined"
             padding="none"
-            className="!rounded-xl !border-zinc-200 !bg-white !shadow-sm overflow-hidden"
+            className="!rounded-xl !border-[color:var(--fancy-border,var(--color-zinc-200))] !bg-white !shadow-sm overflow-hidden"
         >
             <div
                 className="text-center p-8 sm:p-12 bg-[#fdfaf3] m-3 rounded-lg"
