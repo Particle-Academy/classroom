@@ -21,7 +21,7 @@ export function CertificateView({
             className="!rounded-xl !border-[color:var(--fancy-border,var(--color-zinc-200))] !bg-white !shadow-sm overflow-hidden"
         >
             <div
-                className="text-center p-8 sm:p-12 bg-[#fdfaf3] m-3 rounded-lg"
+                className="text-center p-8 sm:p-12 bg-[color:var(--fancy-surface,#fdfaf3)] m-3 rounded-lg"
                 style={{ border: '8px double #b08d57' }}
             >
                 <Text
@@ -35,7 +35,7 @@ export function CertificateView({
                     as="h1"
                     size="2xl"
                     weight="bold"
-                    className="mt-4 !text-[#2f2517] !text-3xl sm:!text-4xl"
+                    className="mt-4 !text-[color:var(--fancy-text,#2f2517)] !text-3xl sm:!text-4xl"
                 >
                     {programTitle ?? 'Course Completion'}
                 </Heading>
@@ -44,7 +44,7 @@ export function CertificateView({
                     as="h2"
                     size="xl"
                     weight="bold"
-                    className="!mt-3 !text-[#2f2517]"
+                    className="!mt-3 !text-[color:var(--fancy-text,#2f2517)]"
                     style={{ fontStyle: 'italic' }}
                 >
                     {recipientName ?? 'Learner'}
