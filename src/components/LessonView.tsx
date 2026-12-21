@@ -107,7 +107,7 @@ export function LessonView({
                 </div>
                 {completed && (
                     <Tooltip content="You've completed this lesson">
-                        <Badge color="green" variant="soft" size="md">
+                        <Badge color="success" variant="soft" size="md">
                             ✓ Completed
                         </Badge>
                     </Tooltip>
@@ -137,7 +137,7 @@ export function LessonView({
                         // Loud, not silent. A blocked embed that rendered nothing would
                         // look like a lesson with no video, and nobody would know to fix
                         // the URL.
-                        <Callout color="amber" data-lesson-video-blocked>
+                        <Callout color="warning" data-lesson-video-blocked>
                             <p className="font-medium">This lesson&apos;s video cannot be shown here.</p>
                             <p className="text-sm">
                                 It is hosted somewhere this course is not configured to embed from. Ask an
@@ -163,7 +163,7 @@ export function LessonView({
                 )}
 
                 {completed && (
-                    <Callout color="green">
+                    <Callout color="success">
                         <div className="flex items-center gap-2">
                             <Text weight="semibold">Lesson complete.</Text>
                             <Text size="sm">Move to the next item when you're ready.</Text>
@@ -176,7 +176,7 @@ export function LessonView({
                 <div className="px-6 py-4 border-t border-secondary-200 bg-secondary-50/50 flex items-center justify-end gap-3">
                     <Tooltip content="Confirms you've finished reading this lesson">
                         <Button
-                            color="red"
+                            color="accent"
                             icon="check"
                             onClick={() => onMarkComplete(lesson)}
                             className="!bg-brand hover:!bg-primary-600 !text-white !font-semibold !px-5 !py-2.5 !rounded-md !shadow-sm"

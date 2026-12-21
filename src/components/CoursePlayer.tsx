@@ -124,7 +124,7 @@ export function CoursePlayer({
               <Progress
                 value={percentComplete}
                 max={100}
-                color="red"
+                color="accent"
                 size="sm"
               />
               <div className="flex items-center justify-between">
@@ -159,7 +159,7 @@ export function CoursePlayer({
                         }
                         badge={
                           done ? (
-                            <Badge color="green" variant="soft" size="sm">
+                            <Badge color="success" variant="soft" size="sm">
                               ✓
                             </Badge>
                           ) : undefined
@@ -189,7 +189,7 @@ export function CoursePlayer({
                         icon={<TestIcon />}
                         badge={
                           test.is_final ? (
-                            <Badge color="amber" variant="soft" size="sm">
+                            <Badge color="warning" variant="soft" size="sm">
                               Final
                             </Badge>
                           ) : undefined

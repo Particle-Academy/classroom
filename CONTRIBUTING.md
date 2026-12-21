@@ -23,10 +23,10 @@ package needed during local dev.
 - **Controlled, per the Fancy component contract.** `value` + `onChange`; no
   internal-only state an agent might need to read or write. Stable `data-*`
   handles on interactive elements — agents never guess DOM.
-- **Peer, not dependency, on `react-fancy`** (`>=4`). It was `>=4 <5`, and that
-  cap is what stopped this package co-installing with react-fancy 5 when the kit
-  0.5 floors shipped it — a resolver reading the new major as a conflict rather
-  than an upgrade, reporting nothing. Sibling ranges do not cap the major here.
+- **Peer, not dependency, on `react-fancy`** (`>=6.33.0 <7.0.0`; the floor is
+  the release that added the intent colours). The cap has a cost: an old `<5` cap
+  stopped this package co-installing with react-fancy 5, a resolver reading the
+  new major as a conflict and reporting nothing. Widen it when react-fancy 7 ships.
   `axios` is likewise a peer, so the host owns interceptors and auth headers.
 
 ## Testing

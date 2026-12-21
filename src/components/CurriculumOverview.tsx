@@ -54,7 +54,7 @@ export function CurriculumOverview({
     courseProgress = {},
     onEnroll,
     onOpenCourse,
-    accent = 'violet',
+    accent = 'accent',
     className,
     classNames = {},
     startLabel = 'Start',
@@ -71,7 +71,7 @@ export function CurriculumOverview({
             <Card variant="outlined" padding="lg" className={classNames.hero} data-classroom-hero="">
                 <div className="grid gap-3">
                     <div className={cn('flex flex-wrap items-center gap-2', classNames.heroMeta)}>
-                        <Badge color={curriculum.is_published ? 'emerald' : 'zinc'} variant="soft" size="sm">
+                        <Badge color={curriculum.is_published ? 'success' : 'zinc'} variant="soft" size="sm">
                             {curriculum.is_published ? 'Published' : 'Draft'}
                         </Badge>
                         <Badge color="zinc" variant="soft" size="sm">
@@ -162,7 +162,7 @@ export function CurriculumOverview({
                                         </Badge>
                                     ) : null}
                                     {complete && (
-                                        <Badge color="emerald" variant="soft" size="sm">
+                                        <Badge color="success" variant="soft" size="sm">
                                             Complete
                                         </Badge>
                                     )}
@@ -179,7 +179,7 @@ export function CurriculumOverview({
                                     <Progress
                                         value={percent}
                                         max={100}
-                                        color={complete ? 'emerald' : accent}
+                                        color={complete ? 'success' : accent}
                                         size="sm"
                                         showValue
                                     />

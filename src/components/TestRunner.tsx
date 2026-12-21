@@ -83,7 +83,7 @@ export function TestRunner({ test, onSubmit, onFinished }: TestRunnerProps) {
                         </div>
                         <div className="flex flex-col items-end gap-2">
                             {test.is_final && (
-                                <Badge color="amber" variant="soft" size="md">
+                                <Badge color="warning" variant="soft" size="md">
                                     Final exam
                                 </Badge>
                             )}
@@ -97,7 +97,7 @@ export function TestRunner({ test, onSubmit, onFinished }: TestRunnerProps) {
                         <Progress
                             value={percent}
                             max={100}
-                            color="red"
+                            color="accent"
                             size="sm"
                         />
                         <div className="flex items-center justify-between">
@@ -140,7 +140,7 @@ export function TestRunner({ test, onSubmit, onFinished }: TestRunnerProps) {
 
                 {error && (
                     <div className="px-6 pb-4">
-                        <Callout color="red">{error}</Callout>
+                        <Callout color="danger">{error}</Callout>
                     </div>
                 )}
 
