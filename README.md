@@ -53,7 +53,7 @@ The host app provides these:
 
 - `@particle-academy/react-fancy`
 - `react` / `react-dom` (^19)
-- `axios` (>= 1)
+- `axios` (>= 1.21.0)
 
 Working on this package's code? See [CONTRIBUTING.md](./CONTRIBUTING.md).
 

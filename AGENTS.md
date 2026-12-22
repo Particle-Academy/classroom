@@ -14,7 +14,7 @@ npm install @particle-academy/classroom
 ```
 
 - **Peers** (the host provides them): `@particle-academy/react-fancy`,
-  `react ^19`, `react-dom ^19`, `axios >=1`. **Node:** `>=22`.
+  `react ^19`, `react-dom ^19`, `axios >=1.21.0`. **Node:** `>=22`.
 - **Tailwind v4 hosts need the `@source` line.** This package ships compiled;
   Tailwind must scan the installed `dist`, or you get correct markup with none of
   its classes generated and no error anywhere:
