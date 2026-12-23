@@ -88,6 +88,26 @@ describe("answerValueToPayload", () => {
 });
 
 describe("CertificateView", () => {
+    it("shows the same issue date to every visitor, whatever their time zone", () => {
+        const zone = process.env.TZ;
+        const seen = ["America/Los_Angeles", "UTC", "Pacific/Kiritimati"].map((tz) => {
+            process.env.TZ = tz;
+            const text = mount(<CertificateView certificate={{ ...certificate, issued_at: "2026-08-01T00:00:00Z" }} pdfUrl="/c.pdf" />).textContent ?? "";
+            return /Issued (.+?) ·/.exec(text)?.[1];
+        });
+        if (zone === undefined) delete process.env.TZ;
+        else process.env.TZ = zone;
+        expect(seen).toEqual(["Aug 1, 2026", "Aug 1, 2026", "Aug 1, 2026"]);
+    });
+
+    it("takes a locale and a time zone for the issue date, and shows a date it cannot read as it is", () => {
+        const issued = (props: object, issued_at = "2026-08-01T00:00:00Z") =>
+            mount(<CertificateView certificate={{ ...certificate, issued_at }} pdfUrl="/c.pdf" {...props} />).textContent ?? "";
+        expect(issued({ timeZone: "America/Chicago" })).toContain("Issued Jul 31, 2026");
+        expect(issued({ locale: "de" })).toContain("Issued 01.08.2026");
+        expect(issued({}, "last summer")).toContain("Issued last summer");
+    });
+
     const certificate = {
         id: 1,
         enrollment_id: 2,

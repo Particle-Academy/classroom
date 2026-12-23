@@ -10,6 +10,22 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-23
+
+### Added
+
+- `CertificateView` takes `locale` (default `en`) and `timeZone` (default `UTC`)
+  for the issue date.
+
+### Fixed
+
+- **A certificate shows the same issue date to everyone.** `CertificateView` used
+  the reader's own time zone, so a certificate issued on August 1 (midnight UTC)
+  read July 31 in the Americas, and a server-rendered page logged a hydration
+  error. **What looks different:** the date now reads `Aug 1, 2026` instead of the
+  browser's short form. Pass `locale` or `timeZone` if your certificates are issued
+  in another language or zone; otherwise do nothing.
+
 ## [0.9.0] - 2026-12-22
 
 ### Security

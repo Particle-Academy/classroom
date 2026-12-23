@@ -6,6 +6,16 @@ export interface CertificateViewProps {
     pdfUrl: string;
     recipientName?: string;
     programTitle?: string;
+    /** BCP 47 locale for the issue date. Defaults to `en`, so server and client agree. */
+    locale?: string;
+    /** IANA zone for the issue date. Defaults to `UTC`, so a certificate shows one date to everyone. */
+    timeZone?: string;
+}
+
+function issueDate(iso: string, locale: string, timeZone: string): string {
+    const date = new Date(iso);
+
+    return Number.isNaN(date.getTime()) ? iso : new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone }).format(date);
 }
 
 export function CertificateView({
@@ -13,6 +23,8 @@ export function CertificateView({
     pdfUrl,
     recipientName,
     programTitle,
+    locale = 'en',
+    timeZone = 'UTC',
 }: CertificateViewProps) {
     return (
         <Card
@@ -53,7 +65,7 @@ export function CertificateView({
                     has successfully completed the program.
                 </Text>
                 <Text size="sm" color="muted" className="!mt-6">
-                    Issued {new Date(certificate.issued_at).toLocaleDateString()} · Verification{' '}
+                    Issued {issueDate(certificate.issued_at, locale, timeZone)} · Verification{' '}
                     <span className="font-mono">{certificate.verification_code}</span>
                 </Text>
             </div>
