@@ -1,6 +1,6 @@
 {
     "name": "@particle-academy/classroom",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "description": "Classroom UX — course-taking and testing surface for the laravel-courses API, built on Fancy Dev Kit primitives.",
     "keywords": [
         "courses",
