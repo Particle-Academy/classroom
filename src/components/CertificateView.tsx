@@ -34,12 +34,12 @@ export function CertificateView({
         >
             <div
                 className="text-center p-8 sm:p-12 bg-[color:var(--fancy-surface,#fdfaf3)] m-3 rounded-lg"
-                style={{ border: '8px double #b08d57' }}
+                style={{ border: '8px double var(--fancy-border,#b08d57)' }}
             >
                 <Text
                     size="sm"
                     weight="semibold"
-                    className="uppercase tracking-[0.4em] !text-[#8a6d3b]"
+                    className="uppercase tracking-[0.4em] !text-[color:var(--fancy-text-muted,#8a6d3b)]"
                 >
                     Certificate of Completion
                 </Text>
@@ -51,7 +51,7 @@ export function CertificateView({
                 >
                     {programTitle ?? 'Course Completion'}
                 </Heading>
-                <Text className="mt-6 !text-[#5b4a33]">This is to certify that</Text>
+                <Text className="mt-6 !text-[color:var(--fancy-text-soft,#5b4a33)]">This is to certify that</Text>
                 <Heading
                     as="h2"
                     size="xl"
@@ -61,7 +61,7 @@ export function CertificateView({
                 >
                     {recipientName ?? 'Learner'}
                 </Heading>
-                <Text className="mt-3 !text-[#5b4a33]">
+                <Text className="mt-3 !text-[color:var(--fancy-text-soft,#5b4a33)]">
                     has successfully completed the program.
                 </Text>
                 <Text size="sm" color="muted" className="!mt-6">

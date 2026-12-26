@@ -16,6 +16,7 @@ import {
     answerValueToPayload,
 } from './QuestionRenderer';
 import type { AnswerInput, Test, TestAttempt } from '../types';
+import { neutralBadge } from './neutral-badge';
 
 export interface TestRunnerProps {
     test: Test;
@@ -123,7 +124,7 @@ export function TestRunner({ test, onSubmit, onFinished }: TestRunnerProps) {
                                 <Text size="xs" weight="semibold" className="uppercase tracking-wide" color="muted">
                                     Question {i + 1} of {questions.length}
                                 </Text>
-                                <Badge color="zinc" variant="soft" size="sm">
+                                <Badge variant="soft" size="sm" className={neutralBadge}>
                                     {q.points} pt{q.points === 1 ? '' : 's'}
                                 </Badge>
                             </div>

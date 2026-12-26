@@ -10,6 +10,10 @@ upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- **The grey badges and the certificate's ink and frame read the kit's `--fancy-*` tokens.** The badges (course count, duration, points, Draft) read `--fancy-surface-muted` and `--fancy-text-soft` (dark: `--fancy-p-neutral-900` and `--fancy-text-soft-dark`). The certificate's sheet and headings already followed a theme but its body text, eyebrow and frame were fixed browns, so a dark theme left brown text on a dark sheet; they now read `--fancy-text-soft`, `--fancy-text-muted` and `--fancy-border`, with the same browns as the fallbacks. **What to do:** normally nothing. With no token set every colour is the same, in light and dark. If your app already sets these tokens, look at a certificate once after upgrading.
+
 ## [0.10.0] - 2026-12-23
 
 ### Added

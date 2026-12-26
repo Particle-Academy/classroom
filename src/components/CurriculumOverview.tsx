@@ -1,5 +1,6 @@
 import { Badge, Button, Card, cn, Heading, Progress, Text, type Color } from '@particle-academy/react-fancy';
 import type { Course, Curriculum } from '../types';
+import { neutralBadge } from './neutral-badge';
 
 /** Per-slot class overrides. Every slot also carries a stable `data-*` handle. */
 export interface CurriculumOverviewClassNames {
@@ -39,7 +40,9 @@ export interface CurriculumOverviewProps {
  * 1. **Colour comes from react-fancy PROPS**, never class overrides. An earlier
  *    version forced `!bg-brand hover:!bg-primary-600` — custom palette tokens a
  *    consumer has to define — so on a host that had not defined them the classes
- *    resolved to nothing and every button rendered as a bare grey slab.
+ *    resolved to nothing and every button rendered as a bare grey slab. The grey
+ *    badges are the one exception: react-fancy has no neutral intent, so
+ *    `neutralBadge` reads the kit tokens, each with a fallback that always exists.
  * 2. **Nothing cosmetic is forced with `!`.** A host has to be able to restyle
  *    this. Radius, shadow and spacing are left to react-fancy's defaults or to
  *    the `classNames` slots; an `!important` in a library is a decision taken
@@ -71,14 +74,19 @@ export function CurriculumOverview({
             <Card variant="outlined" padding="lg" className={classNames.hero} data-classroom-hero="">
                 <div className="grid gap-3">
                     <div className={cn('flex flex-wrap items-center gap-2', classNames.heroMeta)}>
-                        <Badge color={curriculum.is_published ? 'success' : 'zinc'} variant="soft" size="sm">
+                        <Badge
+                            color={curriculum.is_published ? 'success' : undefined}
+                            variant="soft"
+                            size="sm"
+                            className={curriculum.is_published ? undefined : neutralBadge}
+                        >
                             {curriculum.is_published ? 'Published' : 'Draft'}
                         </Badge>
-                        <Badge color="zinc" variant="soft" size="sm">
+                        <Badge variant="soft" size="sm" className={neutralBadge}>
                             {courses.length} course{courses.length === 1 ? '' : 's'}
                         </Badge>
                         {totalMinutes > 0 && (
-                            <Badge color="zinc" variant="soft" size="sm">
+                            <Badge variant="soft" size="sm" className={neutralBadge}>
                                 ~{Math.round(totalMinutes / 60)}h
                             </Badge>
                         )}
@@ -157,7 +165,7 @@ export function CurriculumOverview({
                             {(course.estimated_minutes || complete) && (
                                 <div className={cn('mt-3 flex flex-wrap gap-1.5', classNames.cardMeta)}>
                                     {course.estimated_minutes ? (
-                                        <Badge color="zinc" variant="soft" size="sm">
+                                        <Badge variant="soft" size="sm" className={neutralBadge}>
                                             {course.estimated_minutes} min
                                         </Badge>
                                     ) : null}
