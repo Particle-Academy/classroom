@@ -10,6 +10,16 @@ upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: requires react-fancy 6.34.0 or newer.** Upgrade the host's peer
+  to use its shared theme-aware neutral Badge styles.
+
+### Removed
+
+- Redundant local neutral badge color overrides. The shared Badge renders the
+  same colors in light and dark, including custom theme tokens.
+
 ## [0.11.0] - 2026-12-26
 
 ### Changed
