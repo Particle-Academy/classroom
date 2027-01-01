@@ -46,7 +46,7 @@
         "lint": "tsc --noEmit",
         "clean": "rm -rf dist",
         "prepublishOnly": "tsup",
-        "test": "npm run build && node --test tests/lesson-video.test.mjs"
+        "test": "npm run build && node --test"
     },
     "peerDependencies": {
         "@particle-academy/react-fancy": ">=4 <5",

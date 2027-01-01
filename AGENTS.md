@@ -27,6 +27,9 @@ here.
   Other URLs show a notice and a link. For a self-hosted player, pass
   `allowedVideoHosts={['video.example.com']}` to `LessonView`; this replaces the
   default list and accepts proper subdomains of the listed host.
+- **Outbound video/PDF links are HTTP(S) only.** A refused video with another
+  scheme has a notice without a link. `CertificateView` disables Download PDF
+  for another scheme; relative HTTP download paths stay supported.
 
 - **Controlled, per the Fancy component contract.** `value` + `onChange`; no
   internal-only state an agent might need to read or write. Stable `data-*`

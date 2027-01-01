@@ -14,6 +14,11 @@ upgrading.
 
 ### Security
 
+- Refused lesson videos and certificate downloads no longer offer links for
+  non-HTTP addresses. Ordinary HTTP(S) and relative HTTP download paths stay
+  linked. **Consumer action:** none; replace any non-HTTP PDF URL with a
+  server-hosted HTTP(S) URL.
+
 - Lesson videos outside the approved HTTPS hosts now show a notice and a link
   instead of an embedded frame. Allowed frames use the same sandbox and
   referrer policy as the main line.
