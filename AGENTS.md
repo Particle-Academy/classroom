@@ -22,6 +22,12 @@ here.
 
 ## Rules
 
+- **Video embeds use an HTTPS host allowlist and a sandbox.** `LessonView`
+  permits the same YouTube, Vimeo, Wistia, Bunny and Cloudinary hosts as main.
+  Other URLs show a notice and a link. For a self-hosted player, pass
+  `allowedVideoHosts={['video.example.com']}` to `LessonView`; this replaces the
+  default list and accepts proper subdomains of the listed host.
+
 - **Controlled, per the Fancy component contract.** `value` + `onChange`; no
   internal-only state an agent might need to read or write. Stable `data-*`
   handles on interactive elements — agents never guess DOM.
@@ -43,10 +49,11 @@ here.
 
 ## Testing
 
-No suite yet — this package predates its own tests. The behaviour worth covering
-first is `answerValueToPayload` across all four question types and the
-`passed: null` rendering path, because both fail in ways that look like a
-learner's fault rather than a bug.
+`npm test` builds the package and checks the real rendered `LessonView` with
+Node's built-in test runner: default and custom video hosts, refused addresses,
+the sandbox and referrer policy, and lessons with no video. No test dependency
+is added. `answerValueToPayload` and the `passed: null` path remain outside this
+maintenance regression set.
 
 ## Publishing
 

@@ -10,6 +10,18 @@ upgrading.
 
 ## [Unreleased]
 
+## 0.4.3 — 2027-01-01
+
+### Security
+
+- Lesson videos outside the approved HTTPS hosts now show a notice and a link
+  instead of an embedded frame. Allowed frames use the same sandbox and
+  referrer policy as the main line.
+  **Consumer action:** the common YouTube, Vimeo, Wistia, Bunny and Cloudinary
+  hosts need no change. If you use another video host, pass its hostname in
+  `LessonView`'s `allowedVideoHosts`; this list replaces the defaults.
+
+
 ## 0.4.2 — 2026-08-02
 
 ### Fixed

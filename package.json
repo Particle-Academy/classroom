@@ -1,6 +1,6 @@
 {
     "name": "@particle-academy/classroom",
-    "version": "0.4.2",
+    "version": "0.4.3",
     "description": "Classroom UX — course-taking and testing surface for the laravel-courses API, built on Fancy UI primitives.",
     "keywords": [
         "courses",
@@ -36,14 +36,17 @@
     },
     "files": [
         "dist",
-        "README.md"
+        "README.md",
+        "CHANGELOG.md",
+        "AGENTS.md"
     ],
     "scripts": {
         "build": "tsup",
         "dev": "tsup --watch",
         "lint": "tsc --noEmit",
         "clean": "rm -rf dist",
-        "prepublishOnly": "tsup"
+        "prepublishOnly": "tsup",
+        "test": "npm run build && node --test tests/lesson-video.test.mjs"
     },
     "peerDependencies": {
         "@particle-academy/react-fancy": ">=4 <5",

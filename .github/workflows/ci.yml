@@ -26,3 +26,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Test the built component
+        run: node --test tests/lesson-video.test.mjs
