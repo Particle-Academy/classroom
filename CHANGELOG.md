@@ -10,6 +10,15 @@ upgrading.
 
 ## [Unreleased]
 
+## 0.12.1 — 2027-01-01
+
+### Security
+
+- Refused lesson videos and certificate downloads no longer offer links for
+  non-HTTP addresses. Ordinary HTTP(S) and relative HTTP download paths stay
+  linked. **Consumer action:** none; replace any non-HTTP PDF URL with a
+  server-hosted HTTP(S) URL.
+
 ## [0.12.0] - 2026-12-26
 
 ### Changed

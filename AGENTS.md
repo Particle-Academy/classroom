@@ -9,6 +9,10 @@ work through a course, sit a test, collect a certificate.
 
 ## Install
 
+Refused lesson videos offer an outbound link only for HTTP(S) addresses.
+`CertificateView` disables its Download PDF button for other schemes; relative
+HTTP download paths stay supported. Supply an HTTP(S) file URL for downloads.
+
 ```bash
 npm install @particle-academy/classroom
 ```

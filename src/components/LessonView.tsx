@@ -1,3 +1,4 @@
+import { isHttpAddress } from './http-address';
 import {
     Badge,
     Button,
@@ -141,16 +142,19 @@ export function LessonView({
                             <p className="font-medium">This lesson&apos;s video cannot be shown here.</p>
                             <p className="text-sm">
                                 It is hosted somewhere this course is not configured to embed from. Ask an
-                                administrator to use an approved video host, or open it directly:{' '}
-                                <a
-                                    href={lesson.video_url}
-                                    target="_blank"
-                                    rel="noopener noreferrer nofollow"
-                                    className="underline"
-                                >
-                                    open the video
-                                </a>
-                                .
+                                administrator to use an approved video host.
+                                {isHttpAddress(lesson.video_url) && <>
+                                    {' '}Or open it directly:{' '}
+                                    <a
+                                        href={lesson.video_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer nofollow"
+                                        className="underline"
+                                    >
+                                        open the video
+                                    </a>
+                                    .
+                                </>}
                             </p>
                         </Callout>
                     )
