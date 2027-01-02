@@ -10,6 +10,15 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.4.4] - 2027-01-02
+
+### Security
+
+- Axios 1.21.0 or later is required to exclude the published cancelled-request
+  cleanup advisory, GHSA-6746-99mh-37fc. React and React Fancy requirements are
+  unchanged. **Consumer action:** update Axios to 1.21.0 or later when upgrading
+  Classroom. No component or client API changes.
+
 ## 0.4.3 — 2027-01-01
 
 ### Security
